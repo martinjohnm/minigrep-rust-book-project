@@ -13,12 +13,12 @@ fn main() {
     let args : Vec<String> = env::args().collect();
 
     let config = Config::build(&args).unwrap_or_else(|err| {
-        println!("{}", err);
+        eprintln!("{}", err);
         process::exit(1)
     });
 
     if let Err(e) = run(config) {
-        println!("{}", e);
+        eprintln!("{}", e);
         process::exit(1);
     }
 }
@@ -58,8 +58,13 @@ fn run(config: Config) -> Result<(), Box<dyn Error>> {
         search(&config.query, &contents)
     };
 
-    for line in results {
-        println!("{}", line);
+    // let mut res = 0;
+
+    println!("hai");
+    for _line in results {
+        // println!("{}", line);
+        // res += 1;
     }
+    // println!("{res}");
     Ok(())
 }
